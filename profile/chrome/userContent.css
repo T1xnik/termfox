@@ -1,0 +1,76 @@
+/* ==========================================================================
+   TermFox — оформление веб-контента: новая вкладка в стиле терминала,
+   аккуратные скроллбары и выделение текста.
+   ========================================================================== */
+
+/* ---------- новая вкладка / домашняя страница: терминал ---------- */
+@-moz-document url("about:newtab"), url("about:home") {
+  html {
+    background: #04080a !important;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 3px),
+      radial-gradient(ellipse 70% 55% at 50% 42%, #0b211a 0%, #06110e 45%, #04080a 100%) !important;
+    background-attachment: fixed !important;
+    color: #c9f3dc !important;
+    min-height: 100vh !important;
+    overflow: hidden !important;
+    display: block !important;
+  }
+  body { display: none !important; }
+
+  /* ASCII-логотип */
+  html::before {
+    content: "██████  ██████  █████   ██   ██  ██████   ████   ██  ██\A   ██    ██      ██  ██  ███ ███  ██      ██  ██   ████ \A   ██    ████    █████   ██ █ ██  ████    ██  ██    ██  \A   ██    ██      ██ ██   ██   ██  ██      ██  ██   ████ \A   ██    ██████  ██  ██  ██   ██  ██       ████   ██  ██";
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: pre;
+    text-align: left;
+    font-family: "Cascadia Mono", "Consolas", "JetBrainsMono Nerd Font Mono", "JetBrains Mono", "Ubuntu Sans Mono", "Noto Sans Mono", monospace !important;
+    font-size: clamp(9px, 1.55vw, 21px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: 0.05em;
+    color: #4dff9e;
+    text-shadow: 0 0 22px rgba(77, 255, 158, 0.38), 0 0 60px rgba(77, 255, 158, 0.16);
+    animation: tfBreathe 4.5s ease-in-out infinite alternate;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* подсказки под логотипом */
+  html::after {
+    content: "termfox@pc:~$  Ctrl+T — новая вкладка   ·   Ctrl+K — командная строка   ·   Alt+J / Alt+K — листать вкладки\A DuckDuckGo — поиск по умолчанию   ·   Alt+Shift+J / Alt+Shift+K — переставить вкладку";
+    position: fixed;
+    top: calc(40% + clamp(60px, 8.5vw, 112px));
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: pre;
+    text-align: center;
+    font-family: "Cascadia Mono", "Consolas", "JetBrainsMono Nerd Font Mono", "JetBrains Mono", "Ubuntu Sans Mono", "Noto Sans Mono", monospace !important;
+    font-size: clamp(10px, 0.95vw, 13px);
+    line-height: 2;
+    letter-spacing: 0.02em;
+    color: #6f9c88;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+@keyframes tfBreathe {
+  from { opacity: 0.86; }
+  to { opacity: 1; }
+}
+
+/* ---------- скроллбары и выделение текста на сайтах ---------- */
+@-moz-document url-prefix("http://"), url-prefix("https://") {
+  :root {
+    scrollbar-color: #2c7a5a #070d0f !important;
+  }
+  ::selection {
+    background: rgba(77, 255, 158, 0.28) !important;
+    color: inherit !important;
+  }
+}

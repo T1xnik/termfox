@@ -1,0 +1,14 @@
+# Firefox скачивается install.sh — в git только файлы автоконфига
+/runtime/*
+!/runtime/config.js
+!/runtime/defaults/
+
+# Профиль: в git только исходники, без истории/паролей/кэша
+/profile/*
+!/profile/user.js
+!/profile/chrome/
+
+# Служебные файлы
+*.log
+*.bak
+.DS_Store

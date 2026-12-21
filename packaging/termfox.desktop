@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=TermFox
+GenericName=Web Browser
+Comment=Firefox в стиле терминала (TermFox)
+Exec=@TERMFOX_BIN@ %u
+Icon=@TERMFOX_ICON@
+Terminal=false
+StartupNotify=true
+StartupWMClass=firefox
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
